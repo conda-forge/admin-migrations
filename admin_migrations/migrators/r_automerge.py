@@ -172,14 +172,14 @@ class RAutomerge(Migrator):
             with Path("conda-forge.yml").open("r") as fp:
                 meta_yaml = fp.read()
 
+            yaml = YAML()
             if meta_yaml.strip() == "[]" or meta_yaml.strip() == "[ ]":
                 cfg = {}
             else:
-                yaml = YAML()
-                cfg = yaml.load(meta_yaml)
+                cfg = yaml.load(meta_yaml) or {}
 
             # already done or maybe to False locally
-            if "bot" in cfg and "automerge" in cfg["bot"]:
+            if "automerge" in (cfg.get("bot") or {}):
                 print(
                     "    bot.automerge already set:",
                     cfg["bot"]["automerge"],
@@ -189,9 +189,11 @@ class RAutomerge(Migrator):
                 # this migrator is never done
                 return False, False, False
 
-            cfg["bot"] = {"automerge": True}
+            if not cfg.get("bot"):
+                cfg["bot"] = {}
+            cfg["bot"]["automerge"] = True
 
-            with Path("conda-forge.yml").open("r") as fp:
+            with Path("conda-forge.yml").open("w") as fp:
                 yaml.dump(cfg, fp)
 
             subprocess.run(
