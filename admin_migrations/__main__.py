@@ -19,7 +19,7 @@ from requests.exceptions import RequestException
 
 from admin_migrations.defaults import DEBUG, MAX_MIGRATE, MAX_SECONDS, MAX_WORKERS
 from admin_migrations.migrators import (
-    CondaForgeYAMLTest,
+    CondaForgeYAMLCleanup,
     RAutomerge,
     TeamsCleanup,
 )
@@ -27,7 +27,7 @@ from admin_migrations.migrators.base import Migrator
 
 MIGRATORS = [
     RAutomerge(),
-    CondaForgeYAMLTest(),
+    CondaForgeYAMLCleanup(),
     TeamsCleanup(),
 ]
 N_WORKERS = None
