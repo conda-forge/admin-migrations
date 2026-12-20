@@ -216,7 +216,7 @@ def run_migrators(feedstock, migrators) -> tuple[bool, list[tuple[Migrator, str]
     )
 
     buff = io.StringIO()
-    print_buff = False
+    print_buff = DEBUG
 
     exit_code = 0
     with (
