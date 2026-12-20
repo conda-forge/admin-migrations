@@ -24,6 +24,7 @@ class CondaForgeYAMLCleanup(Migrator):
         make_commit = False
 
         if "test_on_native_only" in cfg:
+            print("    removed test_on_native_only", flush=True)
             make_commit = True
 
             value = cfg["test_on_native_only"]
@@ -54,6 +55,11 @@ class CondaForgeYAMLCleanup(Migrator):
                     new_insp_value = curr_insp_value
 
             if new_insp_value != curr_insp_value:
+                print(
+                    f"    migrated bot.inspection '{curr_insp_value}'"
+                    f" -> '{new_insp_value}'",
+                    flush=True,
+                )
                 make_commit = True
                 cfg["bot"]["inspection"] = new_insp_value
 
