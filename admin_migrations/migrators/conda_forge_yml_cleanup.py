@@ -54,6 +54,12 @@ class CondaForgeYAMLCleanup(Migrator):
                 else:
                     new_insp_value = curr_insp_value
 
+            print(
+                f"    migrated bot.inspection '{curr_insp_value}'"
+                f" -> '{new_insp_value}'",
+                flush=True,
+            )
+
             if new_insp_value != curr_insp_value:
                 print(
                     f"    migrated bot.inspection '{curr_insp_value}'"
