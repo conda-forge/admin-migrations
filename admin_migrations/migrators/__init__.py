@@ -12,7 +12,7 @@ from .rotate_cf_staging_token import RotateCFStagingToken
 from .main_default_branch import CondaForgeGHAWithMain, CondaForgeMasterToMain
 from .feedstocks_service_update import FeedstocksServiceUpdate
 from .dot_conda import DotConda
-from .conda_forge_yml_test import CondaForgeYAMLTest
+from .conda_forge_yml_cleanup import CondaForgeYAMLCleanup
 from .branch_protection import BranchProtection
 from .remove_automerge_and_rerender import RemoveAutomergeAndRerender
 from .enable_gha import EnableGHAWorkflows
