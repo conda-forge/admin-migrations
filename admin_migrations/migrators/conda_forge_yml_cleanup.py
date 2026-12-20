@@ -21,8 +21,6 @@ class CondaForgeYAMLCleanup(Migrator):
             yaml = YAML()
             cfg = yaml.load(meta_yaml)
 
-        print("    config:", cfg, flush=True)
-
         make_commit = False
 
         if "test_on_native_only" in cfg:
