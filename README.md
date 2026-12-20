@@ -29,8 +29,8 @@ Items 1-3 are taken care of by the migrations code.
 
 ## Migration Progress
 
-| migrator           | progress                                             | percent                   |
-| ------------------ | ---------------------------------------------------- | :-----------------------: |
-| CondaForgeYAMLTest | *always runs*                                        |                         - |
-| RAutomerge         | *always runs*                                        |                         - |
-| TeamsCleanup       | *always runs*                                        |                         - |
+| migrator              | progress                                             | percent                   |
+| --------------------- | ---------------------------------------------------- | :-----------------------: |
+| CondaForgeYAMLCleanup | *always runs*                                        |                         - |
+| RAutomerge            | *always runs*                                        |                         - |
+| TeamsCleanup          | *always runs*                                        |                         - |
